@@ -121,13 +121,13 @@
             <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           </button>
 
-          <!-- Admin Button -->
+          <!-- Login / Logout Button -->
           <button id="adminBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-900 text-white dark:bg-orange-500 dark:hover:bg-orange-400 hover:bg-slate-800 transition-colors shadow-sm">
             <svg id="adminLockIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
             </svg>
-            <span id="adminBtnText" class="hidden sm:inline">Bearbeiten / Admin</span>
-            <span id="adminBtnTextMobile" class="sm:hidden">Admin</span>
+            <span id="adminBtnText" class="hidden sm:inline">Bearbeiten / Login</span>
+            <span id="adminBtnTextMobile" class="sm:hidden">Login</span>
           </button>
         </div>
 
@@ -140,7 +140,7 @@
       <!-- Linke Seitenleiste -->
       <aside id="sidebar" class="w-72 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 flex flex-col gap-5 transition-all duration-200 fixed md:static inset-y-0 left-0 z-20 pt-20 md:pt-4 shadow-xl md:shadow-none -translate-x-full md:translate-x-0">
         
-        <!-- Admin Status Badge & Erstellen-Button -->
+        <!-- Status Badge & Erstellen-Button -->
         <div>
           <div id="modeBadge" class="mb-3 flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
             <span class="w-2 h-2 rounded-full bg-slate-400"></span>
@@ -185,7 +185,7 @@
 
         <!-- Speicher-Hinweis -->
         <div id="syncStatusBox" class="pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-          <strong class="text-slate-700 dark:text-slate-300">Hinweis:</strong> Reine HTML-Datei ohne Server – alle Änderungen werden lokal im Browser (<code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">localStorage</code>) gespeichert.
+          Lade Daten...
         </div>
       </aside>
 
@@ -247,6 +247,14 @@
             </div>
           </div>
 
+          <!-- Datenschutz-Hinweis (nur für nicht eingeloggte Besucher sichtbar) -->
+          <div id="detailPrivacyNotice" class="hidden flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
+            <span class="text-slate-600 dark:text-slate-300">🔒 Ansprechperson & Telefonnummer sind nur für Vereinsmitglieder sichtbar.</span>
+            <button type="button" onclick="openLoginFromDetail()" class="px-2.5 py-1 rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-semibold shrink-0 transition-colors">
+              Login
+            </button>
+          </div>
+
           <!-- Ansprechperson / Name -->
           <div id="detailContactRow" class="flex items-center gap-3">
             <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0 text-slate-500 dark:text-slate-400">
@@ -292,7 +300,7 @@
           </div>
         </div>
 
-        <!-- Admin Aktionen (nur im Admin-Modus sichtbar) -->
+        <!-- Admin Aktionen (nur für Admin/Editor sichtbar) -->
         <div id="detailAdminActions" class="hidden mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2">
           <button id="deleteEventBtn" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors">
             Löschen
@@ -305,22 +313,22 @@
     </div>
   </div>
 
-  <!-- 2. Admin-Login-Modal -->
+  <!-- 2. Login-Modal (für Mitglieder & Admins) -->
   <div id="adminLoginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
     <div class="modal-animate bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-6">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Admin-Login</h3>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Mitglieder- / Admin-Login</h3>
         <button onclick="closeModal('adminLoginModal')" class="p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
-        Gib das Passwort ein, um Termine und Kalender anzulegen, zu bearbeiten oder zu löschen.
+        Melde dich als <strong>Mitglied</strong> an, um Kontaktdaten zu sehen, oder als <strong>Admin</strong> zum Bearbeiten.
       </p>
       <form id="adminLoginForm" class="space-y-4">
         <div>
           <label for="adminUsernameInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Benutzername</label>
-          <input type="text" id="adminUsernameInput" required placeholder="z. B. vorstand" autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          <input type="text" id="adminUsernameInput" required placeholder="z. B. mitglied oder vorstand" autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
         </div>
         <div>
           <label for="adminPasswordInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Passwort</label>
@@ -462,6 +470,7 @@
 
     const TOKEN_KEY = "emd_admin_token_v1";
     const USER_KEY = "emd_admin_user_v1";
+    const ROLE_KEY = "emd_admin_role_v1";
     const STORAGE_KEY_CALENDARS = "emd_calendars_v1";
     const STORAGE_KEY_EVENTS = "emd_events_v1";
     const STORAGE_KEY_THEME = "emd_theme_v1";
@@ -554,24 +563,32 @@
       currentDate: new Date(),
       miniDate: new Date(),
       view: "month", // "month" | "list"
-      isAdmin: false,
+      isLoggedIn: false,
+      isAdmin: false, // darf bearbeiten/speichern (admin oder editor)
+      role: "",
       username: "",
       activeEventId: null
     };
 
     function getToken() { try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
     function getUser() { try { return sessionStorage.getItem(USER_KEY) || ""; } catch (e) { return ""; } }
-    function setSession(token, user) {
+    function getRole() { try { return sessionStorage.getItem(ROLE_KEY) || ""; } catch (e) { return ""; } }
+
+    function setSession(token, user, role) {
       try {
         if (token) {
           sessionStorage.setItem(TOKEN_KEY, token);
           sessionStorage.setItem(USER_KEY, user || "");
+          sessionStorage.setItem(ROLE_KEY, role || "member");
         } else {
           sessionStorage.removeItem(TOKEN_KEY);
           sessionStorage.removeItem(USER_KEY);
+          sessionStorage.removeItem(ROLE_KEY);
         }
       } catch (e) {}
-      state.isAdmin = Boolean(token);
+      state.isLoggedIn = Boolean(token);
+      state.role = token ? (role || "member") : "";
+      state.isAdmin = state.isLoggedIn && (state.role === "admin" || state.role === "editor");
       state.username = user || "";
     }
 
@@ -580,21 +597,29 @@
       if (box) box.innerHTML = html;
     }
 
+    function openLoginFromDetail() {
+      closeModal("eventDetailModal");
+      document.getElementById("adminLoginError").classList.add("hidden");
+      document.getElementById("adminUsernameInput").value = getUser() || "";
+      document.getElementById("adminPasswordInput").value = "";
+      openModal("adminLoginModal");
+      setTimeout(() => document.getElementById("adminUsernameInput").focus(), 100);
+    }
+
     // Daten lokal aus Cache laden
     function loadData() {
       try {
         const storedCals = localStorage.getItem(STORAGE_KEY_CALENDARS);
         const storedEvents = localStorage.getItem(STORAGE_KEY_EVENTS);
         state.calendars = storedCals ? JSON.parse(storedCals) : DEFAULT_CALENDARS;
-        state.events = storedEvents ? JSON.parse(storedEvents) : DEFAULT_EVENTS;
+        state.events = storedEvents ? JSON.parse(storedEvents) : [];
       } catch (e) {
         state.calendars = [...DEFAULT_CALENDARS];
-        state.events = [...DEFAULT_EVENTS];
+        state.events = [];
       }
 
       if (getToken()) {
-        state.isAdmin = true;
-        state.username = getUser();
+        setSession(getToken(), getUser(), getRole());
       }
 
       // Theme laden
@@ -615,17 +640,21 @@
       }
     }
 
-    // Daten von Google Sheets laden
+    // Daten von Google Sheets laden (mit optionalem Token für Kontaktdaten)
     async function apiLoad() {
-      if (!API_URL || API_URL.includes("DEINE_DEPLOYMENT_ID")) {
-        setSyncStatus(`<strong class="text-orange-500">Hinweis:</strong> Bitte noch deine Google-Apps-Script-URL (<code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">API_URL</code>) eintragen.`);
-        return;
-      }
       setSyncStatus(`Lade Daten von Google Sheets...`);
       try {
-        const res = await fetch(`${API_URL}?action=load&t=${Date.now()}`, { method: "GET" });
+        const token = getToken();
+        const tokenParam = token ? `&token=${encodeURIComponent(token)}` : "";
+        const res = await fetch(`${API_URL}?action=load${tokenParam}&t=${Date.now()}`, { method: "GET" });
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || "Ladefehler");
+
+        // Wenn der gespeicherte Token serverseitig abgelaufen ist, lokal abmelden
+        if (token && json.authorized === false) {
+          setSession("", "", "");
+        }
+
         if (json.data && Array.isArray(json.data.calendars) && Array.isArray(json.data.events)) {
           if (json.data.calendars.length > 0) state.calendars = json.data.calendars;
           state.events = json.data.events;
@@ -643,7 +672,7 @@
     // Änderungen in Google Sheets speichern
     async function apiSave() {
       if (!state.isAdmin || !getToken()) {
-        showToast("Bitte zuerst als Admin anmelden.");
+        showToast("Keine Berechtigung zum Speichern.");
         return false;
       }
       setSyncStatus(`Speichere in Google Sheets...`);
@@ -660,7 +689,7 @@
         const json = await res.json();
         if (!json.ok) {
           if (json.error && json.error.includes("Sitzung")) {
-            setSession("", "");
+            setSession("", "", "");
             renderAll();
             openModal("adminLoginModal");
           }
@@ -753,17 +782,26 @@
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>Admin-Modus aktiv</span>`;
         newEventBtn.classList.remove("hidden");
         newCalBtn.classList.remove("hidden");
-        adminBtnText.textContent = "Admin-Modus beenden";
-        adminBtnTextMobile.textContent = "Beenden";
+        adminBtnText.textContent = "Abmelden";
+        adminBtnTextMobile.textContent = "Logout";
         adminBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm";
+        lockIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/>`;
+      } else if (state.isLoggedIn) {
+        badge.className = "mb-3 flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-blue-500"></span><span>Mitglieder-Ansicht (Lesen)</span>`;
+        newEventBtn.classList.add("hidden");
+        newCalBtn.classList.add("hidden");
+        adminBtnText.textContent = "Abmelden";
+        adminBtnTextMobile.textContent = "Logout";
+        adminBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors shadow-sm";
         lockIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/>`;
       } else {
         badge.className = "mb-3 flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700";
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>Nur-Lesen-Modus (Besucher)</span>`;
         newEventBtn.classList.add("hidden");
         newCalBtn.classList.add("hidden");
-        adminBtnText.textContent = "Bearbeiten / Admin";
-        adminBtnTextMobile.textContent = "Admin";
+        adminBtnText.textContent = "Bearbeiten / Login";
+        adminBtnTextMobile.textContent = "Login";
         adminBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-900 text-white dark:bg-orange-500 dark:hover:bg-orange-400 hover:bg-slate-800 transition-colors shadow-sm";
         lockIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>`;
       }
@@ -1054,9 +1092,17 @@
         ? `${ev.startTime} Uhr${ev.endTime ? " bis " + ev.endTime + " Uhr" : ""}`
         : "Ganztägiger Termin";
 
+      // Datenschutz-Hinweis (nur anzeigen, wenn nicht eingeloggt)
+      const privacyNotice = document.getElementById("detailPrivacyNotice");
+      if (!state.isLoggedIn) {
+        privacyNotice.classList.remove("hidden");
+      } else {
+        privacyNotice.classList.add("hidden");
+      }
+
       // Ansprechperson
       const contactRow = document.getElementById("detailContactRow");
-      if (ev.contact) {
+      if (state.isLoggedIn && ev.contact) {
         contactRow.classList.remove("hidden");
         document.getElementById("detailContact").textContent = ev.contact;
       } else {
@@ -1076,7 +1122,7 @@
 
       // Telefonnummer -> tel: Link
       const phoneRow = document.getElementById("detailPhoneRow");
-      if (ev.phone) {
+      if (state.isLoggedIn && ev.phone) {
         phoneRow.classList.remove("hidden");
         const cleanTel = ev.phone.replace(/[^\d+]/g, "");
         const phoneLink = document.getElementById("detailPhoneLink");
@@ -1095,7 +1141,7 @@
         notesRow.classList.add("hidden");
       }
 
-      // Admin-Aktionen
+      // Admin-Aktionen (nur für Admin / Editor)
       const adminActions = document.getElementById("detailAdminActions");
       if (state.isAdmin) {
         adminActions.classList.remove("hidden");
@@ -1201,9 +1247,9 @@
       localStorage.setItem(STORAGE_KEY_THEME, isDark ? "dark" : "light");
     });
 
-    // Admin Login / Logout Button
+    // Login / Logout Button
     document.getElementById("adminBtn").addEventListener("click", async () => {
-      if (state.isAdmin) {
+      if (state.isLoggedIn) {
         try {
           await fetch(API_URL, {
             method: "POST",
@@ -1211,9 +1257,10 @@
             body: JSON.stringify({ action: "logout", token: getToken() })
           });
         } catch (e) {}
-        setSession("", "");
+        setSession("", "", "");
         renderAll();
-        showToast("Admin-Modus beendet. Du bist wieder im Nur-Lesen-Modus.");
+        await apiLoad();
+        showToast("Abgemeldet. Du bist wieder im Nur-Lesen-Modus.");
       } else {
         document.getElementById("adminLoginError").classList.add("hidden");
         document.getElementById("adminUsernameInput").value = getUser() || "";
@@ -1242,10 +1289,14 @@
         });
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || "Falsches Passwort. Bitte erneut versuchen.");
-        setSession(json.token, json.username);
+        setSession(json.token, json.username, json.role);
         closeModal("adminLoginModal");
-        renderAll();
-        showToast("Erfolgreich angemeldet! Du kannst jetzt Termine bearbeiten.");
+        await apiLoad();
+        if (state.isAdmin) {
+          showToast("Erfolgreich als Admin angemeldet!");
+        } else {
+          showToast("Als Mitglied angemeldet! Kontaktdaten sind jetzt sichtbar.");
+        }
       } catch (err) {
         errEl.textContent = err.message;
         errEl.classList.remove("hidden");
